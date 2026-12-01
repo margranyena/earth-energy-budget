@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora el balanç radiatiu de la Terra i l'intercanvi de calor entre atmosfera i oceà amb mapes ERA5 interactius, animacions estacionals i globus 3D de 2020–2024.">
+  <meta name="theme-color" content="#123e51">
+  <title>El balanç energètic de la Terra · Mar Aldomà Ninot</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#radiation">Ves a les visualitzacions</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#top" aria-label="El balanç energètic de la Terra, inici">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20h34M7 9c8 6 18 6 26 0M7 31c8-6 18-6 26 0"/></svg>
+      <span>Terra / Energia</span>
+    </a>
+    <div class="header-actions">
+    <nav aria-label="Navegació principal">
+      <a href="#radiation">Radiació</a><a href="#transport">Transport de calor</a><a href="#ocean">Intercanvi aire-mar</a><a href="#methods">Mètodes</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Idioma">
+      <button type="button" data-language="ca" aria-pressed="true" lang="ca" aria-label="Català">CAT</button>
+      <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">ENG</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow"><span class="small-rule"></span> REANÀLISI ERA5 · 2020–2024</div>
+    <h1>El balanç<br><em>energètic de la Terra.</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-lede">Arriba llum solar. S'escapa calor.<br>L'atmosfera i l'oceà connecten els dos processos.</p>
+      <p class="hero-description">Una exploració d'on guanya energia el nostre planeta, on en perd i com es transporta la calor entre els tròpics i els pols.</p>
+    </div>
+    <div class="byline">Un projecte amb dades climàtiques de <strong>Mar Aldomà Ninot</strong><span>FAMA · Universitat de les Illes Balears</span></div>
+    <div class="key-results" aria-label="Resultats principals de la mitjana dels cinc anys">
+      <div><span class="stat-label">Radiació neta global</span><strong id="stat-imbalance">+0,503 <small>W m⁻²</small></strong><span>Energia entrant menys energia sortint</span></div>
+      <div><span class="stat-label">Màxim transport cap al nord</span><strong id="stat-transport">5,31 <small>PW</small></strong><span>Atmosfera i oceà conjuntament</span></div>
+      <div><span class="stat-label">Transport oceànic a 26° N</span><strong id="stat-ocean">1,65 <small>PW</small></strong><span>Conjunt de les conques oceàniques</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="radiation">
+    <div class="section-heading"><p class="eyebrow">EL BALANÇ DEL PLANETA</p><h2>On guanya energia<br>la Terra i on en perd.</h2></div>
+    <div class="intro-columns"><p>Els tròpics absorbeixen més energia solar de la que emeten com a radiació infraroja. Prop dels pols, el balanç s'inverteix.</p><p>La mitjana al llarg de cada paral·lel permet veure aquest contrast. Una radiació neta positiva indica que el sistema terrestre guanya energia; els valors negatius indiquen que en perd.</p></div>
+    <figure class="chart-frame">
+      <div class="figure-top"><h3>Radiació segons la latitud</h3><span class="period">Mitjana 2020–2024</span></div>
+      <div class="chart-legend" aria-label="Llegenda de radiació"><span><i class="swatch solar"></i>Radiació solar absorbida</span><span><i class="swatch infrared"></i>Radiació infraroja sortint</span><span><i class="swatch total"></i>Radiació neta</span></div>
+      <div id="radiation-chart" class="chart-container" aria-busy="true"><p class="loading">Carregant el perfil de radiació…</p></div>
+      <figcaption>En la mitjana dels cinc anys, hi ha un guany d'energia entre aproximadament <strong>36,2° S i 37,4° N</strong>. Passa el cursor per la gràfica per consultar una latitud. <span class="shading-note">L'ombrejat càlid indica excedent radiatiu; el blau, dèficit.</span></figcaption>
+    </figure>
+    <p class="chart-context">El transport de calor modera els contrastos tèrmics entre latituds. Prop de l'equador, els cims freds dels núvols alts redueixen la radiació infraroja que arriba a l'espai. <a href="#ref-fasullo">Font</a>.</p>
+  </section>
+
+  <section class="section seasonal-section wrap" id="radiation-seasonal">
+    <div class="section-heading compact"><p class="eyebrow">SEGUEIX LES ESTACIONS</p><h2>El balanç canvia<br>amb la llum solar.</h2><p>Cada mes és la mitjana dels cinc anys. Observa com l'excedent d'energia es desplaça cap a l'hemisferi on és estiu.</p></div>
+    <div class="season-view" data-field="toa_net">
+      <div class="map-heading"><h3>Radiació neta al límit superior de l'atmosfera</h3><output class="current-month">Gener</output></div>
+      <div class="map-container"><canvas class="season-map" width="1100" height="550" role="img" aria-label="Mapa mensual de radiació neta"></canvas><div class="map-tooltip" hidden></div><p class="map-status" aria-live="polite">Carregant: Gener…</p></div>
+      <div class="colour-key"><div class="colour-bar" data-palette="toa_net"></div><div class="colour-ticks"><span>≤ −250</span><span>−125</span><span>0</span><span>+125</span><span>≥ +250</span></div><p>Radiació neta · W m⁻²<span>Pèrdua d'energia <b>·</b> Guany d'energia</span></p></div>
+      <div class="time-controls"><button class="play-button" type="button" aria-label="Reprodueix l'animació de radiació neta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg><span>Reprodueix</span></button><div class="timeline"><label class="sr-only" for="toa-month">Mes de la radiació neta</label><input id="toa-month" class="month-slider" type="range" min="0" max="11" step="1" value="0"><div class="month-labels" aria-hidden="true"><span>Gen</span><span>Feb</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Oct</span><span>Nov</span><span>Des</span></div></div></div>
+      <p class="view-note">Climatologia mensual · 2020–2024. Escala fixa de ±250 W m⁻² durant tot l'any; els valors que la superen utilitzen els colors extrems. Passa el cursor pel mapa per consultar-ne el valor.</p>
+    </div>
+  </section>
+
+  <section class="globe-band" id="radiation-globe">
+    <div class="wrap globe-layout">
+      <div class="globe-copy"><p class="eyebrow">LA VISIÓ DELS CINC ANYS</p><h2>Un planeta de<br>contrastos.</h2><p>Explora el balanç radiatiu mitjà sobre un globus. L'excedent tropical i el dèficit polar són el rerefons de la circulació atmosfèrica i oceànica.</p><div class="globe-fact"><strong>+0,503 <small>W m⁻²</small></strong><span>Radiació neta global ponderada per l'àrea</span></div><p class="quiet">Aquest és el camp mitjà de radiació original. El desequilibri global només s'elimina per estimar el transport de calor.</p></div>
+      <div class="globe-view" data-field="toa_net"><div class="globe-stage"><canvas class="globe-canvas" width="700" height="700" tabindex="0" role="img" aria-label="Globus 3D interactiu de radiació neta mitjana. Arrossega o utilitza les fletxes per girar; més i menys per ampliar i reduir."></canvas><p class="globe-status">Carregant la mitjana anual…</p></div><div class="globe-controls"><button class="rotate-button" type="button" aria-pressed="false">Gir automàtic</button><button class="reset-button" type="button">Restableix la vista</button><span>Mitjana 2020–2024</span></div><div class="globe-probe" aria-live="polite">Arrossega per girar · roda o pessiga per ampliar</div><div class="colour-key on-dark"><div class="colour-bar" data-palette="toa_net"></div><div class="colour-ticks"><span>≤ −150</span><span>0</span><span>≥ +150</span></div><p>Radiació neta · W m⁻²</p></div></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="transport">
+    <div class="section-heading"><p class="eyebrow">EL TRANSPORT DE CALOR AL PLANETA</p><h2>L'atmosfera i l'oceà<br>es reparteixen la feina.</h2></div>
+    <div class="intro-columns"><p>L'excedent d'energia tropical és només una part de la història. Els vents i els corrents redistribueixen calor cap a les regions amb dèficit radiatiu.</p><p>Aquests transports s'estimen a partir dels balanços energètics corregits. Els valors positius indiquen transport cap al nord; els negatius, cap al sud. Un petawatt equival a 10¹⁵ watts.</p></div>
+    <div class="transport-layout">
+      <figure class="chart-frame transport-frame"><div class="figure-top"><h3>Transport de calor cap al nord</h3><span class="period">2020–2024</span></div><div class="chart-legend"><span><i class="swatch total"></i>Total</span><span><i class="swatch atmosphere"></i>Atmosfera</span><span><i class="swatch ocean"></i>Oceà</span></div><div id="transport-chart" class="chart-container" aria-busy="true"><p class="loading">Carregant els transports de calor…</p></div><figcaption>L'atmosfera domina a latituds mitjanes i altes. L'oceà té més pes relatiu als tròpics de l'hemisferi nord.</figcaption></figure>
+      <aside class="transport-story"><div><p class="eyebrow">L'ESCALA GLOBAL</p><h3>Unes 265 vegades<br>el consum energètic humà.</h3><p>El màxim transport cap al nord és de <strong>5,31 PW a 36,75° N</strong>. Com a referència, l'exercici considera un consum energètic humà global de 20 TW.</p></div><div class="partition"><p class="eyebrow">A 26° NORD</p><h3>Un transport compartit<br>de 5,07 PW.</h3><div class="partition-bar" aria-label="Oceà: 32,5 per cent; atmosfera: 67,5 per cent"><span class="ocean-part"></span><span class="atmosphere-part"></span></div><div class="partition-labels"><span><i class="swatch ocean"></i><b>32,5%</b> Oceà<br><small>1,649 PW</small></span><span><i class="swatch atmosphere"></i><b>67,5%</b> Atmosfera<br><small>3,420 PW</small></span></div><p class="quiet">L'estimació inclou tots els oceans. La referència d'uns 1,2 PW correspon només a la circulació de bolcada atlàntica; no són estimacions directament equivalents.</p></div></aside>
+    </div>
+  </section>
+
+  <section class="section seasonal-section wrap" id="ocean">
+    <div class="section-heading compact"><p class="eyebrow">A TRAVÉS DE LA SUPERFÍCIE DE LA MAR</p><h2>On absorbeix calor<br>l'oceà i on en cedeix.</h2><p>La radiació solar, la infraroja, l'evaporació i l'intercanvi de calor sensible formen el flux net de calor aire-mar. El vermell indica que la calor entra a l'oceà; el blau, que en surt.</p></div>
+    <div class="season-view" data-field="surface_net">
+      <div class="map-heading"><h3>Flux net de calor cap a l'oceà</h3><output class="current-month">Gener</output></div>
+      <div class="map-container"><canvas class="season-map" width="1100" height="550" role="img" aria-label="Mapa mensual del flux net de calor aire-mar"></canvas><div class="map-tooltip" hidden></div><p class="map-status" aria-live="polite">Carregant: Gener…</p></div>
+      <div class="colour-key"><div class="colour-bar" data-palette="surface_net"></div><div class="colour-ticks"><span>≤ −300</span><span>−150</span><span>0</span><span>+150</span><span>≥ +300</span></div><p>Flux net de calor aire-mar · W m⁻²<span>Pèrdua de calor de l'oceà <b>·</b> Guany de calor de l'oceà</span></p></div>
+      <div class="time-controls"><button class="play-button" type="button" aria-label="Reprodueix l'animació del flux de calor aire-mar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg><span>Reprodueix</span></button><div class="timeline"><label class="sr-only" for="ocean-month">Mes del flux de calor aire-mar</label><input id="ocean-month" class="month-slider" type="range" min="0" max="11" step="1" value="0"><div class="month-labels" aria-hidden="true"><span>Gen</span><span>Feb</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Oct</span><span>Nov</span><span>Des</span></div></div></div>
+      <p class="view-note">Climatologia mensual · 2020–2024. Els continents estan emmascarats. El mapa se centra en el Pacífic per mostrar sencera la regió equatorial de guany de calor.</p>
+    </div>
+    <div class="ocean-notes"><div><span class="note-colour cold"></span><h3>Corrents càlids, forta pèrdua de calor</h3><p>El corrent del Golf i el Kuroshio cedeixen calor quan l'aigua càlida entra en contacte amb aire fred i sec, especialment a l'hivern.</p></div><div><span class="note-colour warm"></span><h3>Aigua freda, guany net de calor</h3><p>L'aflorament equatorial i costaner porta aigua freda a la superfície i contribueix a configurar les regions on l'oceà absorbeix calor neta.</p></div></div>
+  </section>
+
+  <section class="globe-band ocean-band" id="ocean-globe"><div class="wrap globe-layout">
+    <div class="globe-copy"><p class="eyebrow">EL PATRÓ ANUAL DE L'OCEÀ</p><h2>Un intercanvi marcat<br>per la circulació.</h2><p>Segueix la franja de guany de calor al Pacífic equatorial i cerca després la pèrdua de calor a l'est del Japó i de l'Amèrica del Nord.</p><p>Aquests patrons regionals sorgeixen de la interacció entre els corrents oceànics, la temperatura superficial, els vents, la humitat i els núvols.</p><p class="quiet">Aquest globus mostra el flux superficial original. La seva mitjana oceànica s'elimina per estimar el transport meridional de calor de l'oceà.</p></div>
+    <div class="globe-view" data-field="surface_net"><div class="globe-stage"><canvas class="globe-canvas" width="700" height="700" tabindex="0" role="img" aria-label="Globus 3D interactiu del flux mitjà de calor aire-mar. Arrossega o utilitza les fletxes per girar; més i menys per ampliar i reduir."></canvas><p class="globe-status">Carregant la mitjana anual…</p></div><div class="globe-controls"><button class="rotate-button" type="button" aria-pressed="false">Gir automàtic</button><button class="reset-button" type="button">Restableix la vista</button><span>Mitjana 2020–2024</span></div><div class="globe-probe" aria-live="polite">Arrossega per girar · roda o pessiga per ampliar</div><div class="colour-key on-dark"><div class="colour-bar" data-palette="surface_net"></div><div class="colour-ticks"><span>≤ −300</span><span>0</span><span>≥ +300</span></div><p>Flux net de calor aire-mar · W m⁻²</p></div></div>
+  </div></section>
+
+  <section class="section methods wrap" id="methods">
+    <div class="section-heading compact"><p class="eyebrow">DARRERE LES VISUALITZACIONS</p><h2>Dades, mètodes<br>i perspectiva.</h2><p>Seixanta camps mensuals. Dos balanços energètics. Un sistema climàtic connectat.</p></div>
+    <div class="methods-grid"><div><h3>Les dades</h3><p>Reanàlisi ERA5 de mitjanes mensuals, del gener de 2020 al desembre de 2024. Els càlculs utilitzen una graella global de 0,25°. Els mapes i globus mostregen aquesta graella a 1° per visualitzar-la; els perfils latitudinals conserven els càlculs originals.</p><p>La climatologia mensual fa la mitjana dels cinc geners, els cinc febrers, etc. La mitjana anual dona el mateix pes als 60 mesos.</p></div><div><h3>El conveni de signes</h3><p>Els fluxos originals d'ERA5 són positius cap avall. N positiu indica guany d'energia del sistema terrestre; Q positiu, guany de calor de l'oceà. L'OLR s'expressa positiva cap a l'espai.</p><p class="equation">N = radiació solar absorbida − radiació infraroja sortint</p><p class="equation">Q = radiació solar neta + radiació infraroja neta + calor latent + calor sensible</p></div></div>
+    <details><summary>Com s'estimen els transports</summary><div class="details-body"><p>Primer se sostreu la mitjana global de radiació neta ponderada per l'àrea. Després s'integra la radiació corregida al sud de cada latitud, ponderada per l'àrea de cada franja latitudinal. Així s'estima el transport total cap al nord.</p><p class="equation">T(φ) = 2πR² ∫<sub>−π/2</sub><sup>φ</sup> N<sub>corregida</sub>(φ′) cos φ′ dφ′</p><p>Per a l'oceà, se sostreu la mitjana oceànica del flux superficial ponderada per l'àrea als punts oceànics, i s'assigna un valor zero als punts terrestres abans de fer la mitjana zonal i la integral. El transport atmosfèric és la diferència entre el total i l'oceànic.</p><p>Són estimacions basades en balanços. Eliminar la mitjana tanca la integral als pols, però no resol l'emmagatzematge regional d'energia ni els errors regionals dels fluxos. Tots els mapes i globus mostren els fluxos originals, sense sostreure'n la mitjana.</p></div></details>
+    <details><summary>Com interpretar els resultats</summary><div class="details-body"><p>La radiació neta global és de +0,503 W m⁻² (2020–2024), davant dels +0,79 W m⁻² estimats per l'IPCC per a 2006–2018. Tenen el mateix signe i ordre de magnitud, però els períodes i les metodologies són diferents.</p><p>Un balanç positiu pot representar acumulació d'energia. Les inconsistències de la reanàlisi són una limitació diferent: aquí no n'hem quantificat l'efecte.</p><p>El flux superficial mitjà oceànic original és de +5,793 W m⁻². Pot combinar absorció real de calor i errors del producte de fluxos; no s'ha d'interpretar com una taxa observada independent d'escalfament oceànic.</p><p>Els mapes descriuen una mitjana de cinc anys i el seu cicle estacional. Aquest interval curt no permet inferir una tendència ni atribuir canvis al canvi climàtic.</p></div></details>
+    <div class="resources"><div><h3>Explora les dades i el codi</h3><a href="data/metadata.json" download>Descripció de les dades</a><a href="data/07_perfils_latitudinals.csv" download>Perfils latitudinals · CSV</a><a href="data/06_resum_numeric.csv" download>Resultats numèrics · CSV</a><a href="code/03_prepara_dades_web.py" download>Preparació de les dades · Python</a></div><div><h3>Referències</h3><a id="ref-era5" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means" target="_blank" rel="noopener">Copernicus Climate Data Store · ERA5</a><a id="ref-hersbach" href="https://doi.org/10.1002/qj.3803" target="_blank" rel="noopener">Hersbach et al. (2020) · La reanàlisi ERA5</a><a id="ref-fasullo" href="https://doi.org/10.1175/2007JCLI1936.1" target="_blank" rel="noopener">Fasullo i Trenberth (2008) · Balanç i transports</a><a id="ref-trenberth" href="https://doi.org/10.1002/2016GL072475" target="_blank" rel="noopener">Trenberth i Fasullo (2017) · Transports de calor</a><a id="ref-ipcc7" href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/" target="_blank" rel="noopener">IPCC AR6, capítol 7 · Desequilibri energètic</a><a id="ref-ipcc9" href="https://www.ipcc.ch/report/ar6/wg1/figures/chapter-9/figure-9-4/" target="_blank" rel="noopener">IPCC AR6, capítol 9 · Fluxos aire-mar</a><a id="ref-mayer" href="https://doi.org/10.1175/JCLI-D-20-0676.1" target="_blank" rel="noopener">Mayer et al. (2021) · Balanços energètics d'ERA5</a></div></div>
+  </section>
+</main>
+<footer class="site-footer wrap"><span>Mar Aldomà Ninot · El balanç energètic de la Terra</span><span>ERA5 / Copernicus Climate Change Service · Línia de costa: Natural Earth</span><a href="#top">Torna a l'inici</a></footer>
+<noscript><p class="noscript">Activa JavaScript per explorar els mapes, les gràfiques i els globus. Els resultats numèrics també es poden descarregar en format CSV.</p></noscript>
+</body>
+</html>

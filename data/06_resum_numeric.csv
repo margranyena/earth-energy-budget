@@ -1,0 +1,24 @@
+﻿Magnitud;Valor;Unitat
+ASR global;243.52563262458614;W/m²
+OLR global;243.0222210971674;W/m²
+N global;0.503411527418591;W/m²
+Q mitjà oceànic;5.793191334481472;W/m²
+Latitud N=0 (1);-36.22447042207745;graus
+Latitud N=0 (2);37.386716456982406;graus
+Total: màxim cap al nord;5.310191341022477;PW
+Total: latitud del màxim nord;36.75;graus
+Total: màxim cap al sud;-5.263566469950627;PW
+Total: latitud del màxim sud;-36.0;graus
+Oceà: màxim cap al nord;1.737594842660368;PW
+Oceà: latitud del màxim nord;19.25;graus
+Oceà: màxim cap al sud;-0.9796797927798604;PW
+Oceà: latitud del màxim sud;-13.5;graus
+Atmosfera: màxim cap al nord;4.442583870532863;PW
+Atmosfera: latitud del màxim nord;41.75;graus
+Atmosfera: màxim cap al sud;-5.327863208884839;PW
+Atmosfera: latitud del màxim sud;-41.0;graus
+Màxim total nord / consum humà;265.50956705112384;vegades
+Màxim total sud / consum humà;263.1783234975313;vegades
+Total a 26° N;5.06930183907018;PW
+Oceà a 26° N;1.6491990156024972;PW
+Atmosfera a 26° N;3.4201028234676825;PW

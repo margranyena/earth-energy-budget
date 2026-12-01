@@ -1,0 +1,17 @@
+EL BALANÇ ENERGÈTIC DE LA TERRA — VERSIÓ PER A GITHUB
+
+PER REVISAR LA WEB
+Obre preview.html amb doble clic. Conté les dades i funciona sense servidor.
+El selector CAT / ENG conserva el mes i la posició dels globus.
+
+PER PUBLICAR A GITHUB PAGES
+1. Descomprimeix aquest ZIP en una carpeta.
+2. Crea un repositori, per exemple earth-energy-budget.
+3. Puja el contingut de la carpeta, amb index.html a l'arrel.
+   Conserva les carpetes data/ i code/. No pugis només el fitxer ZIP.
+4. A Settings > Pages, tria Deploy from a branch, branca main,
+   carpeta /(root), i desa.
+
+El paquet inclou els fitxers HTML/CSS/JavaScript, les dades preparades,
+els scripts Python i les instruccions de reproducció a README.md.
+No cal instal·lar Python per visitar o publicar la web.
